@@ -53,11 +53,14 @@ This is the backend service for the Book Recommendation System. The project is b
    mvn clean install
    ```
 
-3. Set up your MySQL database and update the `application.properties` file accordingly:
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/your_db_name
-   spring.datasource.username=your_db_user
-   spring.datasource.password=your_db_password
+3. Configure secrets through environment variables. Do not commit real credentials:
+   - For Docker Compose, copy `.env.example` to `.env` and set `DB_PASSWORD` and `JWT_SECRET`.
+   - For a local Maven run, set `DB_PASSWORD` and `JWT_SECRET` in your shell before starting the application.
+
+   Example (PowerShell):
+   ```powershell
+   $env:DB_PASSWORD = "your-database-password"
+   $env:JWT_SECRET = "generate-a-unique-secret-of-at-least-32-bytes"
    ```
 
 4. Run the application:
